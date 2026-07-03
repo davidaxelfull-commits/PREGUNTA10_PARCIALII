@@ -1,0 +1,22 @@
+<section class="panel">
+  <h2>Asignar Actores</h2>
+  <p>Pelicula: <strong>{{ pelicula?.titulo }}</strong></p>
+
+  <div class="lista">
+    @for (actor of listaActores; track actor.actor_id) {
+      <label>
+        <input
+          type="checkbox"
+          [checked]="estaSeleccionado(actor.actor_id)"
+          (change)="cambiarSeleccion(actor.actor_id, $event)"
+        >
+        {{ actor.nombre }} {{ actor.apellido }}
+      </label>
+    }
+  </div>
+
+  <div class="acciones">
+    <button type="button" (click)="guardar()">Guardar</button>
+    <a routerLink="/peliculas">Cancelar</a>
+  </div>
+</section>

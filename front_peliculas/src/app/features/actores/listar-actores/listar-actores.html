@@ -1,0 +1,34 @@
+<section class="panel">
+  <div class="titulo-fila">
+    <h2>Actores</h2>
+    <a routerLink="/actores/nuevo" class="btn primario">Nuevo Actor</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Fecha Nacimiento</th>
+        <th>Nacionalidad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (actor of listaActores; track actor.actor_id; let i = $index) {
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ actor.nombre }}</td>
+          <td>{{ actor.apellido }}</td>
+          <td>{{ actor.fecha_nacimiento }}</td>
+          <td>{{ actor.nacionalidad }}</td>
+          <td class="acciones">
+            <a [routerLink]="['/actores/editar', actor.actor_id]" class="btn">Editar</a>
+            <button type="button" class="btn peligro" (click)="eliminar(actor.actor_id)">Eliminar</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

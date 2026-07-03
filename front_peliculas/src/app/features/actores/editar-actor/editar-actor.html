@@ -1,0 +1,30 @@
+<section class="panel">
+  <h2>Editar Actor</h2>
+
+  <form [formGroup]="frmActor" (submit)="guardar()">
+    <label>
+      Nombre
+      <input type="text" formControlName="nombre">
+    </label>
+
+    <label>
+      Apellido
+      <input type="text" formControlName="apellido">
+    </label>
+
+    <label>
+      Fecha Nacimiento
+      <input type="date" formControlName="fecha_nacimiento">
+    </label>
+
+    <label>
+      Nacionalidad
+      <input type="text" formControlName="nacionalidad">
+    </label>
+
+    <div class="acciones">
+      <button type="submit" [disabled]="!frmActor.valid">Guardar</button>
+      <a routerLink="/actores">Cancelar</a>
+    </div>
+  </form>
+</section>

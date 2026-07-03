@@ -1,0 +1,45 @@
+<section class="panel">
+  <div class="titulo-fila">
+    <h2>Peliculas</h2>
+    <a routerLink="/peliculas/nuevo" class="btn primario">Nueva Pelicula</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Titulo</th>
+        <th>Genero</th>
+        <th>Anio</th>
+        <th>Director</th>
+        <th>Actores</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (pelicula of listaPeliculas; track pelicula.pelicula_id; let i = $index) {
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ pelicula.titulo }}</td>
+          <td>{{ pelicula.genero }}</td>
+          <td>{{ pelicula.anio }}</td>
+          <td>{{ pelicula.director }}</td>
+          <td>
+            @if (pelicula.actores?.length) {
+              @for (actor of pelicula.actores; track actor.actor_id) {
+                <span>{{ actor.nombre }} {{ actor.apellido }}</span><br>
+              }
+            } @else {
+              <span>Sin actores</span>
+            }
+          </td>
+          <td class="acciones">
+            <a [routerLink]="['/peliculas/editar', pelicula.pelicula_id]" class="btn">Editar</a>
+            <a [routerLink]="['/peliculas/asignar', pelicula.pelicula_id]" class="btn">Asignar</a>
+            <button type="button" class="btn peligro" (click)="eliminar(pelicula.pelicula_id)">Eliminar</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

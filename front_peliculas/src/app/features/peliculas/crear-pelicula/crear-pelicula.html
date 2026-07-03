@@ -1,0 +1,30 @@
+<section class="panel">
+  <h2>Nueva Pelicula</h2>
+
+  <form [formGroup]="frmPelicula" (submit)="guardar()">
+    <label>
+      Titulo
+      <input type="text" formControlName="titulo">
+    </label>
+
+    <label>
+      Genero
+      <input type="text" formControlName="genero">
+    </label>
+
+    <label>
+      Anio
+      <input type="number" formControlName="anio">
+    </label>
+
+    <label>
+      Director
+      <input type="text" formControlName="director">
+    </label>
+
+    <div class="acciones">
+      <button type="submit" [disabled]="!frmPelicula.valid">Guardar</button>
+      <a routerLink="/peliculas">Cancelar</a>
+    </div>
+  </form>
+</section>

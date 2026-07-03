@@ -1,0 +1,57 @@
+.panel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.titulo-fila {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background: #edf2f7;
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background: #edf2f7;
+  border: 0;
+  border-radius: 6px;
+  color: #172033;
+  cursor: pointer;
+  display: inline-block;
+  font-weight: 700;
+  padding: 8px 10px;
+  text-decoration: none;
+}
+
+.primario {
+  background: #2563eb;
+  color: #fff;
+}
+
+.peligro {
+  background: #fee2e2;
+  color: #991b1b;
+}
